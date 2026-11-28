@@ -1,0 +1,230 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>BeraChat — AI Workspace</title> <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" /> <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin /> <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap)" rel="stylesheet" /> <style> :root { --bg-main: #ffffff; --bg-sidebar: #f4f6f9; --bg-hover: #eaeef4; --bg-active: #e0e8f5; --bg-ai: #f1f5f9; --bg-user: #2563eb; --text-primary: #0f172a; --text-secondary: #475569; --text-muted: #64748b; --border: #e2e8f0; --accent: #2563eb; --accent-hover: #1d4ed8; --danger: #dc2626; --success: #16a34a; --sidebar-w: 280px; } * { box-sizing: border-box; margin: 0; padding: 0; } body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-main); color: var(--text-primary); height: 100vh; display: flex; overflow: hidden; } button, input, select { font-family: inherit; } .sidebar { width: var(--sidebar-w); min-width: var(--sidebar-w); background: var(--bg-sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; height: 100%; z-index: 30; transition: transform 0.2s ease; } .sidebar-top { padding: 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; } .brand-row { display: flex; align-items: center; justify-content: space-between; } .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; color: var(--text-primary); } .brand-badge { background: var(--accent); color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 6px; font-weight: 600; } .btn-new-chat { width: 100%; padding: 10px 12px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; } .btn-new-chat:hover { background: var(--accent-hover); } .chat-list-wrap { flex: 1; overflow-y: auto; padding: 10px; } .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding: 6px 8px; } .chat-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 10px; border-radius: 8px; cursor: pointer; color: var(--text-primary); font-size: 13.5px; margin-bottom: 3px; } .chat-item:hover { background: var(--bg-hover); } .chat-item.active { background: var(--bg-active); color: var(--accent); font-weight: 600; } .chat-title-btn { flex: 1; text-align: left; background: none; border: none; color: inherit; font-size: inherit; font-weight: inherit; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .chat-meta { font-size: 11px; color: var(--text-muted); } .btn-del { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px 6px; border-radius: 5px; font-size: 12px; } .btn-del:hover { background: #fee2e2; color: var(--danger); } .sidebar-footer { border-top: 1px solid var(--border); padding: 12px; background: #eef2f6; max-height: 44%; overflow-y: auto; } .auth-tabs { display: flex; gap: 6px; margin-bottom: 8px; } .auth-tab { flex: 1; padding: 6px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: #fff; border-radius: 6px; cursor: pointer; color: var(--text-secondary); } .auth-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); } .auth-form { display: flex; flex-direction: column; gap: 6px; } .auth-form input { padding: 7px 9px; font-size: 12.5px; border: 1px solid var(--border); border-radius: 6px; background: #fff; } .btn-submit { padding: 7px 10px; background: var(--text-primary); color: #fff; border: none; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; } .btn-submit:hover { opacity: 0.92; } .status-msg { font-size: 11.5px; margin-top: 5px; color: var(--text-secondary); word-break: break-word; } .status-msg.err { color: var(--danger); } .status-msg.ok { color: var(--success); } .signed-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 12.5px; } .btn-logout { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: var(--danger); font-size: 11.5px; font-weight: 600; cursor: pointer; } .main-area { flex: 1; display: flex; flex-direction: column; height: 100%; min-width: 0; background: var(--bg-main); } .topbar { height: 54px; border-bottom: 1px solid var(--border); padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; } .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; } .menu-btn { display: none; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px; font-size: 15px; cursor: pointer; } .active-chat-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .topbar-right { display: flex; align-items: center; gap: 12px; font-size: 12px; } .health-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #f8fafc; font-weight: 600; } .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; } .health-pill.online .dot { background: var(--success); } .health-pill.offline .dot { background: var(--danger); } .chat-scroll { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; } .empty-state { margin: auto; text-align: center; max-width: 440px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px; } .bubble-row { display: flex; flex-direction: column; max-width: 78%; } .bubble-row.user { align-self: flex-end; align-items: flex-end; } .bubble-row.assistant { align-self: flex-start; align-items: flex-start; } .bubble-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; } .bubble { padding: 11px 15px; border-radius: 14px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; } .bubble-row.user .bubble { background: var(--bg-user); color: #fff; border-bottom-right-radius: 4px; } .bubble-row.assistant .bubble { background: var(--bg-ai); color: var(--text-primary); border-bottom-left-radius: 4px; } .composer-wrap { border-top: 1px solid var(--border); padding: 12px 18px 16px; background: #fff; } .composer-form { display: flex; gap: 10px; max-width: 900px; margin: 0 auto; } .composer-input { flex: 1; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; outline: none; } .composer-input:focus { border-color: var(--accent); } .btn-send { padding: 11px 20px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; } .btn-send:hover { background: var(--accent-hover); } .btn-send:disabled { opacity: 0.55; cursor: not-allowed; } .create-chat-row { display: flex; gap: 6px; max-width: 900px; margin: 8px auto 0; } .create-chat-row input { flex: 1; padding: 6px 10px; font-size: 12px; border: 1px solid var(--border); border-radius: 7px; } .create-chat-row button { padding: 6px 12px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); border-radius: 7px; background: #f8fafc; cursor: pointer; } .directory-panel { display: none; border-top: 1px solid var(--border); background: #f8fafc; padding: 10px 18px; font-size: 12px; max-height: 150px; overflow-y: auto; } .directory-panel.open { display: block; } .dir-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; } .dir-item { padding: 4px 0; border-bottom: 1px dashed var(--border); display: flex; justify-content: space-between; gap: 6px; } .overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 20; } .overlay.show { display: block; } @media (max-width: 768px) { .menu-btn { display: inline-block; } .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); } .sidebar.open { transform: translateX(0); } .bubble-row { max-width: 88%; } } </style> </head> <body> <div id="mobileOverlay" class="overlay"></div> <aside id="sidebar" class="sidebar"> <div class="sidebar-top"> <div class="brand-row"> <div class="brand"> <span>BeraChat</span> <span class="brand-badge">AI</span> </div> <button id="toggleDirBtn" type="button" class="btn-del" title="Toggle Users &amp; All Messages">Data</button> </div> <button id="newChatBtn" type="button" class="btn-new-chat">+ New Chat</button> </div> <div class="chat-list-wrap"> <div class="section-label">Conversations</div> <div id="chatsList" data-bera-list="chats"></div> </div> <div class="sidebar-footer"> <div id="authSignedInBox" class="signed-box" style="display:none; margin-bottom:8px;"> <div> <div style="font-weight:600;" data-bera-auth-status id="authStatusLabel">Signed in</div> <div id="authUserEmail" style="font-size:11px; color:var(--text-muted);"></div> </div> <button id="logoutBtn" type="button" class="btn-logout">Log out</button> </div> <div id="authLoggedOutBadge" data-bera-auth-status style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px;">Not signed in</div> <div id="authFormsWrap"> <div class="auth-tabs"> <button id="tabLogin" type="button" class="auth-tab active">Login</button> <button id="tabRegister" type="button" class="auth-tab">Register</button> </div> <form id="loginForm" data-bera-form="login" class="auth-form"> <input type="email" name="email" placeholder="Email" required /> <input type="password" name="password" placeholder="Password" required /> <button type="submit" class="btn-submit">Sign In</button> </form> <form id="registerForm" data-bera-form="register" class="auth-form" style="display:none;"> <input type="text" name="name" placeholder="Full name" required /> <input type="email" name="email" placeholder="Email" required /> <input type="password" name="password" placeholder="Password" required /> <input type="tel" name="phone" placeholder="Phone" /> <button type="submit" class="btn-submit">Create Account</button> </form> </div> <div id="authFeedback" class="status-msg"></div> </div> </aside> <main class="main-area"> <header class="topbar"> <div class="topbar-left"> <button id="menuBtn" type="button" class="menu-btn" aria-label="Toggle sidebar">☰</button> <div id="activeChatTitle" class="active-chat-title">Select or start a chat</div> </div> <div class="topbar-right"> <div id="healthIndicator" data-bera-health class="health-pill"> <span class="dot"></span> <span id="healthText">Checking API…</span> </div> </div> </header> <section id="messagesContainer" class="chat-scroll"> <div class="empty-state"> <h3>Welcome to BeraChat</h3> <p>Start a new conversation or select one from the sidebar. Replies use your chat's recent message history for context.</p> </div> </section> <div id="directoryPanel" class="directory-panel"> <div class="dir-grid"> <div> <strong>Users</strong> <div data-bera-list="users" id="usersList"></div> </div> <div> <strong>All Messages</strong> <div data-bera-list="messages" id="messagesDirectory"></div> </div> </div> </div> <div class="composer-wrap"> <form id="askForm" data-bera-form="messages" class="composer-form"> <input id="askInput" type="text" name="content" class="composer-input" placeholder="Message BeraChat…" required /> <button id="sendBtn" type="submit" class="btn-send">Send</button> </form> <form id="createChatForm" data-bera-form="chats" class="create-chat-row"> <input id="chatTitleInput" type="text" name="title" placeholder="Custom chat title (optional)" /> <input id="chatOwnerInput" type="email" name="ownerEmail" placeholder="Owner email (optional)" /> <button type="submit">Save New Chat</button> </form> <div id="composerFeedback" class="status-msg" style="max-width:900px; margin:6px auto 0;"></div> </div> </main> <script> (function () { const state = { user: null, chats: [], messages: [], users: [], activeChatId: null }; const $ = (id) => document.getElementById(id); function setFeedback(el, msg, type = '') { if (!el) return; el.textContent = msg || ''; el.className = 'status-msg' + (type ? ' ' + type : ''); } function normalizeList(data, key) { if (Array.isArray(data)) return data; if (data && Array.isArray(data[key])) return data[key]; if (data && Array.isArray(data.data)) return data.data; if (data && Array.isArray(data.items)) return data.items; return []; } function syncAuthUI() { const signedIn = Boolean(state.user && (state.user.email || state.user.name)); $('authSignedInBox').style.display = signedIn ? 'flex' : 'none'; $('authLoggedOutBadge').style.display = signedIn ? 'none' : 'block'; $('authFormsWrap').style.display = signedIn ? 'none' : 'block'; if (signedIn) { const displayName = state.user.name || state.user.email; $('authStatusLabel').textContent = displayName; $('authUserEmail').textContent = state.user.email || ''; if (!$('chatOwnerInput').value && state.user.email) { $('chatOwnerInput').value = state.user.email; } } } async function checkHealth() { const pill = $('healthIndicator'); const text = $('healthText'); try { const res = await fetch('api/health'); if (!res.ok) throw new Error('HTTP ' + res.status); pill.classList.remove('offline'); pill.classList.add('online'); text.textContent = 'API online'; } catch (_) { pill.classList.remove('online'); pill.classList.add('offline'); text.textContent = 'API offline'; } } function renderChats() { const container = $('chatsList'); const ownerFilter = state.user && state.user.email ? state.user.email.toLowerCase() : ''; const visibleChats = ownerFilter ? state.chats.filter((c) => !c.ownerEmail || String(c.ownerEmail).toLowerCase() === ownerFilter) : state.chats; if (!visibleChats.length) { container.innerHTML = '<div class="chat-meta" style="padding:8px;">No chats yet. Click + New Chat.</div>'; $('activeChatTitle').textContent = 'Select or start a chat'; return; } if (!state.activeChatId || !visibleChats.some((c) => String(c.id) === String(state.activeChatId))) { state.activeChatId = visibleChats[0].id; } container.innerHTML = ''; visibleChats.forEach((chat) => { const isActive = String(chat.id) === String(state.activeChatId); const item = document.createElement('div'); item.className = 'chat-item' + (isActive ? ' active' : ''); const titleBtn = document.createElement('button'); titleBtn.type = 'button'; titleBtn.className = 'chat-title-btn'; titleBtn.textContent = chat.title || ('Chat #' + chat.id); titleBtn.addEventListener('click', () => selectChat(chat.id)); const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'btn-del'; delBtn.textContent = '✕'; delBtn.title = 'Delete chat'; delBtn.addEventListener('click', (e) => { e.stopPropagation(); deleteChat(chat.id); }); item.appendChild(titleBtn); item.appendChild(delBtn); container.appendChild(item); }); const current = visibleChats.find((c) => String(c.id) === String(state.activeChatId)); if (current) { $('activeChatTitle').textContent = current.title || ('Chat #' + current.id); } } function renderActiveMessages() { const box = $('messagesContainer'); if (!state.activeChatId) { box.innerHTML = '<div class="empty-state"><h3>Start a conversation</h3><p>Create or select a chat to begin.</p></div>'; return; } const chatMsgs = state.messages.filter( (m) => String(m.chatId) === String(state.activeChatId) ); if (!chatMsgs.length) { box.innerHTML = '<div class="empty-state"><h3>No messages in this chat yet</h3><p>Type a message below to ask BeraChat.</p></div>'; return; } box.innerHTML = ''; chatMsgs.forEach((msg) => { const role = msg.role === 'user' ? 'user' : 'assistant'; const row = document.createElement('div'); row.className = 'bubble-row ' + role; const meta = document.createElement('div'); meta.className = 'bubble-meta'; meta.textContent = role === 'user' ? 'You' : 'BeraChat'; const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = msg.content || ''; row.appendChild(meta); row.appendChild(bubble); box.appendChild(row); }); box.scrollTop = box.scrollHeight; } function renderDirectory() { const usersEl = $('usersList'); const msgsEl = $('messagesDirectory'); if (!state.users.length) { usersEl.innerHTML = '<div class="chat-meta">No users loaded</div>'; } else { usersEl.innerHTML = ''; state.users.forEach((u) => { const row = document.createElement('div'); row.className = 'dir-item'; const span = document.createElement('span'); span.textContent = (u.name || 'User') + ' (' + (u.email || '') + ')'; const del = document.createElement('button'); del.type = 'button'; del.className = 'btn-del'; del.textContent = 'Delete'; del.addEventListener('click', () => deleteUser(u.id)); row.appendChild(span); row.appendChild(del); usersEl.appendChild(row); }); } if (!state.messages.length) { msgsEl.innerHTML = '<div class="chat-meta">No messages loaded</div>'; } else { msgsEl.innerHTML = ''; state.messages.forEach((m) => { const row = document.createElement('div'); row.className = 'dir-item'; const span = document.createElement('span'); span.textContent = '[' + (m.role || 'msg') + ' #' + (m.chatId ?? '') + '] ' + (m.content || ''); const del = document.createElement('button'); del.type = 'button'; del.className = 'btn-del'; del.textContent = 'Delete'; del.addEventListener('click', () => deleteMessage(m.id)); row.appendChild(span); row.appendChild(del); msgsEl.appendChild(row); }); } } async function loadChats() { try { const res = await fetch('api/chats'); if (!res.ok) return; const data = await res.json(); state.chats = normalizeList(data, 'chats'); renderChats(); } catch (_) {} } async function loadMessages() { try { const res = await fetch('api/messages'); if (!res.ok) return; const data = await res.json(); state.messages = normalizeList(data, 'messages'); renderActiveMessages(); renderDirectory(); } catch (_) {} } async function loadUsers() { try { const res = await fetch('api/users'); if (!res.ok) return; const data = await res.json(); state.users = normalizeList(data, 'users'); renderDirectory(); } catch (_) {} } async function selectChat(chatId) { state.activeChatId = chatId; renderChats(); closeSidebarMobile(); try { await fetch('api/chats/' + encodeURIComponent(chatId)); } catch (_) {} await loadMessages(); } async function createChat(title, ownerEmail) { const payload = { title: (title || '').trim() || ('New Chat ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })), ownerEmail: (ownerEmail || (state.user && state.user.email) || '').trim() }; const res = await fetch('api/chats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const data = await res.json().catch(() => ({})); if (!res.ok) { throw new Error(data.error || data.message || 'Failed to create chat'); } const created = data.chat || data.data || data; await loadChats(); if (created && created.id !== undefined) { state.activeChatId = created.id; renderChats(); renderActiveMessages(); } return created; } async function deleteChat(chatId) { try { const res = await fetch('api/chats/' + encodeURIComponent(chatId), { method: 'DELETE' }); if (res.ok) { if (String(state.activeChatId) === String(chatId)) state.activeChatId = null; await loadChats(); renderActiveMessages(); } } catch (_) {} } async function deleteMessage(msgId) { try { const res = await fetch('api/messages/' + encodeURIComponent(msgId), { method: 'DELETE' }); if (res.ok) await loadMessages(); } catch (_) {} } async function deleteUser(userId) { try { const res = await fetch('api/users/' + encodeURIComponent(userId), { method: 'DELETE' }); if (res.ok) await loadUsers(); } catch (_) {} } $('newChatBtn').addEventListener('click', async () => { try { await createChat('', state.user && state.user.email ? state.user.email : ''); setFeedback($('composerFeedback'), 'New chat created.', 'ok'); } catch (err) { setFeedback($('composerFeedback'), err.message, 'err'); } }); $('createChatForm').addEventListener('submit', async (e) => { e.preventDefault(); const title = $('chatTitleInput').value; const owner = $('chatOwnerInput').value; try { await createChat(title, owner); $('chatTitleInput').value = ''; setFeedback($('composerFeedback'), 'Chat saved.', 'ok'); } catch (err) { setFeedback($('composerFeedback'), err.message, 'err'); } }); $('askForm').addEventListener('submit', async (e) => { e.preventDefault(); const content = $('askInput').value.trim(); if (!content) return; if (!state.activeChatId) { try { await createChat(content.slice(0, 32), state.user && state.user.email ? state.user.email : ''); } catch (err) { setFeedback($('composerFeedback'), err.message || 'Select or create a chat first.', 'err'); return; } } $('sendBtn').disabled = true; setFeedback($('composerFeedback'), 'Thinking…'); try { const res = await fetch('api/messages/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chatId: state.activeChatId, content }) }); const data = await res.json().catch(() => ({})); if (!res.ok) { throw new Error(data.error || data.message || 'Request failed'); } $('askInput').value = ''; await loadMessages(); const hasAssistant = state.messages.some( (m) => String(m.chatId) === String(state.activeChatId) && m.role === 'assistant' && m.content === data.reply ); if (!hasAssistant && data.reply) { const box = $('messagesContainer'); const row = document.createElement('div'); row.className = 'bubble-row assistant'; row.innerHTML = '<div class="bubble-meta">BeraChat</div>'; const b = document.createElement('div'); b.className = 'bubble'; b.textContent = data.reply; row.appendChild(b); box.appendChild(row); box.scrollTop = box.scrollHeight; } setFeedback($('composerFeedback'), '', ''); } catch (err) { setFeedback($('composerFeedback'), err.message, 'err'); } finally { $('sendBtn').disabled = false; } }); $('tabLogin').addEventListener('click', () => { $('tabLogin').classList.add('active'); $('tabRegister').classList.remove('active'); $('loginForm').style.display = 'flex'; $('registerForm').style.display = 'none'; setFeedback($('authFeedback'), ''); }); $('tabRegister').addEventListener('click', () => { $('tabRegister').classList.add('active'); $('tabLogin').classList.remove('active'); $('registerForm').style.display = 'flex'; $('loginForm').style.display = 'none'; setFeedback($('authFeedback'), ''); }); $('loginForm').addEventListener('submit', async (e) => { e.preventDefault(); const fd = new FormData(e.target); const payload = { email: String(fd.get('email') || '').trim(), password: String(fd.get('password') || '') }; try { const res = await fetch('api/users/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const data = await res.json().catch(() => ({})); if (!res.ok) { throw new Error(data.error || data.message || 'Login failed'); } state.user = data.user || data.data || { email: payload.email, name: data.name || payload.email }; syncAuthUI(); setFeedback($('authFeedback'), data.message || 'Signed in successfully.', 'ok'); await Promise.all([loadChats(), loadMessages(), loadUsers()]); } catch (err) { setFeedback($('authFeedback'), err.message, 'err'); } }); $('registerForm').addEventListener('submit', async (e) => { e.preventDefault(); const fd = new FormData(e.target); const payload = { name: String(fd.get('name') || '').trim(), email: String(fd.get('email') || '').trim(), password: String(fd.get('password') || ''), phone: String(fd.get('phone') || '').trim() }; try { const res = await fetch('api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const data = await res.json().catch(() => ({})); if (!res.ok) { throw new Error(data.error || data.message || 'Registration failed'); } state.user = data.user || data.data || { name: payload.name, email: payload.email }; syncAuthUI(); setFeedback($('authFeedback'), data.message || 'Account registered.', 'ok'); e.target.reset(); await Promise.all([loadUsers(), loadChats()]); } catch (err) { setFeedback($('authFeedback'), err.message, 'err'); } }); $('logoutBtn').addEventListener('click', () => { state.user = null; syncAuthUI(); renderChats(); setFeedback($('authFeedback'), 'Signed out.', ''); }); function closeSidebarMobile() { $('sidebar').classList.remove('open'); $('mobileOverlay').classList.remove('show'); } $('menuBtn').addEventListener('click', () => { $('sidebar').classList.toggle('open'); $('mobileOverlay').classList.toggle('show'); }); $('mobileOverlay').addEventListener('click', closeSidebarMobile); $('toggleDirBtn').addEventListener('click', () => { $('directoryPanel').classList.toggle('open'); }); syncAuthUI(); checkHealth(); loadUsers(); loadChats(); loadMessages(); })(); </script> <script data-bera-wiring="1">
+(function () {
+'use strict';
+function beraHealth() { return fetch('api/health').then(function (r) { if (!r.ok) { throw new Error('offline'); } return r.json().catch(function () { return null; }); }); }
+function beraLoad_users() { return fetch('api/users').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_users(data) { return fetch('api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_chats() { return fetch('api/chats').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_chats(data) { return fetch('api/chats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLoad_messages() { return fetch('api/messages').then(function (r) { return r.json().catch(function () { return null; }); }); }
+function beraCreate_messages(data) { return fetch('api/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraLogin(data) { return fetch('api/users/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+function beraRegister(data) { return fetch('api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data || {}) }).then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) { throw new Error((j && (j.error || j.message)) || ('Request failed (' + r.status + ')')); } return j; }); }); }
+var BERA_LOADERS = { "users": beraLoad_users, "chats": beraLoad_chats, "messages": beraLoad_messages };
+var BERA_CREATORS = { "users": beraCreate_users, "chats": beraCreate_chats, "messages": beraCreate_messages };
+var beraHealthCall = beraHealth;
+var beraLoginCall = beraLogin;
+var beraRegisterCall = beraRegister;
+var BERA_WIRING = {"health":true,"resources":[{"seg":"users","title":"Users","fields":[{"name":"name","type":"text","numeric":false},{"name":"email","type":"email","numeric":false},{"name":"password","type":"password","numeric":false},{"name":"phone","type":"text","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"chats","title":"Chats","fields":[{"name":"title","type":"text","numeric":false},{"name":"ownerEmail","type":"email","numeric":false}],"hasList":true,"hasCreate":true},{"seg":"messages","title":"Messages","fields":[{"name":"chatId","type":"text","numeric":true},{"name":"role","type":"text","numeric":false},{"name":"content","type":"text","numeric":false}],"hasList":true,"hasCreate":true}],"auth":{"login":true,"register":true,"registerSeg":"users"}};
+
+function beraEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function beraItems(j) { if (Array.isArray(j)) return j; if (j && Array.isArray(j.items)) return j.items; if (j && Array.isArray(j.data)) return j.data; if (j && typeof j === 'object') return [j]; return []; }
+function beraMeta(el) { return String((el && el.id) || '') + ' ' + String((el && el.className) || ''); }
+function beraFindList(seg) {
+  var el = document.querySelector('[data-bera-list="' + seg + '"]');
+  if (el) return el;
+  el = document.getElementById(seg + '-list') || document.getElementById(seg);
+  if (el) return el;
+  try { el = document.querySelector('.' + seg + '-list'); } catch (e) { el = null; }
+  if (el) return el;
+  var tables = document.querySelectorAll('table');
+  for (var i = 0; i < tables.length; i++) {
+    if (beraMeta(tables[i]).toLowerCase().indexOf(seg) >= 0) { var tb = tables[i].querySelector('tbody'); if (tb) return tb; }
+  }
+  var tbs = document.querySelectorAll('tbody');
+  for (var j = 0; j < tbs.length; j++) {
+    var p = tbs[j].parentElement;
+    while (p && p !== document.body) { if (beraMeta(p).toLowerCase().indexOf(seg) >= 0) return tbs[j]; p = p.parentElement; }
+  }
+  return null;
+}
+function beraSection(seg, title) {
+  var s = document.querySelector('section[data-bera-auto="' + seg + '"]');
+  if (s) return s;
+  s = document.createElement('section');
+  s.setAttribute('data-bera-auto', seg);
+  s.innerHTML = '<h2>' + beraEsc(title) + '</h2><div data-bera-host="1"></div>';
+  document.body.appendChild(s);
+  return s;
+}
+function beraRender(res) {
+  var loader = BERA_LOADERS[res.seg];
+  if (!loader) return;
+  loader().then(function (j) {
+    var items = beraItems(j);
+    var host = beraFindList(res.seg);
+    if (!host) host = beraSection(res.seg, res.title).querySelector('[data-bera-host]');
+    if (!host) return;
+    var fields = res.fields.map(function (f) { return f.name; });
+    if (!fields.length && items.length) fields = Object.keys(items[0] || {});
+    if (host.tagName === 'TBODY') {
+      host.innerHTML = items.map(function (it) { return '<tr>' + fields.map(function (f) { return '<td>' + beraEsc(it ? it[f] : '') + '</td>'; }).join('') + '</tr>'; }).join('');
+    } else {
+      host.innerHTML = items.length ? items.map(function (it) { return '<div class="bera-item">' + fields.map(function (f) { return '<div><strong>' + beraEsc(f) + ':</strong> ' + beraEsc(it ? it[f] : '') + '</div>'; }).join('') + '</div>'; }).join('') : '<p>No items yet.</p>';
+    }
+  }).catch(function () {});
+}
+function beraFormValues(form, res) {
+  var data = {};
+  var numeric = {};
+  if (res) res.fields.forEach(function (f) { if (f.numeric) numeric[f.name] = true; });
+  var fd = new FormData(form);
+  fd.forEach(function (v, k) { if (typeof v === 'string') data[k] = (numeric[k] && v !== '' && !isNaN(Number(v))) ? Number(v) : v; });
+  return data;
+}
+function beraSay(form, msg, ok) {
+  var el = form.querySelector('[data-bera-status]');
+  if (!el && form.parentElement) {
+    var near = form.parentElement.querySelector('[data-bera-status]');
+    if (near && !near.closest('form')) el = near;
+  }
+  if (!el) { el = document.createElement('p'); el.setAttribute('data-bera-status', '1'); form.appendChild(el); }
+  el.textContent = msg;
+  el.style.color = ok ? 'green' : 'red';
+}
+function beraFindCreateForm(res) {
+  var f = document.querySelector('form[data-bera-form="' + res.seg + '"]') || document.getElementById(res.seg + '-form');
+  if (f) return f;
+  var forms = document.querySelectorAll('form');
+  for (var i = 0; i < forms.length; i++) {
+    var meta = (beraMeta(forms[i]) + ' ' + String(forms[i].getAttribute('action') || '')).toLowerCase();
+    if (meta.indexOf(res.seg) >= 0) return forms[i];
+  }
+  return null;
+}
+function beraBuildForm(res) {
+  var form = document.createElement('form');
+  form.setAttribute('data-bera-form', res.seg);
+  form.innerHTML = res.fields.map(function (f) { return '<label>' + beraEsc(f.name) + ' <input name="' + beraEsc(f.name) + '" type="' + f.type + '"></label> '; }).join('') + '<button type="submit">Save</button>';
+  return form;
+}
+function beraWireCreate(res, form) {
+  var create = BERA_CREATORS[res.seg];
+  if (!create || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    create(beraFormValues(form, res)).then(function () { beraSay(form, 'Saved', true); try { form.reset(); } catch (e) {} beraRender(res); })
+      .catch(function (err) { beraSay(form, String((err && err.message) || err || 'Save failed'), false); });
+  });
+}
+function beraFormMentions(form, re) {
+  var meta = (beraMeta(form) + ' ' + String(form.getAttribute('action') || '')).toLowerCase();
+  return re.test(meta);
+}
+function beraHasPassword(form) { return !!form.querySelector('input[type="password"]'); }
+function beraFindRegisterForm() {
+  var f = document.querySelector('form[data-bera-form="register"]') || document.getElementById('register-form') || document.getElementById('registerForm');
+  if (f) return f;
+  var forms = document.querySelectorAll('form');
+  for (var i = 0; i < forms.length; i++) { if (beraFormMentions(forms[i], /register|sign[-_ ]?up/) && beraHasPassword(forms[i])) return forms[i]; }
+  return null;
+}
+function beraFindLoginForm(registerForm) {
+  var f = document.querySelector('form[data-bera-form="login"]') || document.getElementById('login-form') || document.getElementById('loginForm');
+  if (f && f !== registerForm) return f;
+  var forms = document.querySelectorAll('form');
+  var i;
+  for (i = 0; i < forms.length; i++) { if (forms[i] !== registerForm && beraHasPassword(forms[i]) && beraFormMentions(forms[i], /login|sign[-_ ]?in/)) return forms[i]; }
+  for (i = 0; i < forms.length; i++) { if (forms[i] !== registerForm && beraHasPassword(forms[i])) return forms[i]; }
+  return null;
+}
+function beraAuthValues(form) {
+  var data = beraFormValues(form, null);
+  if (data.email === undefined || data.password === undefined) {
+    var inputs = form.querySelectorAll('input');
+    for (var i = 0; i < inputs.length; i++) {
+      var type = String(inputs[i].getAttribute('type') || 'text').toLowerCase();
+      var hint = (String(inputs[i].name || '') + ' ' + String(inputs[i].id || '')).toLowerCase();
+      if (type === 'password' && data.password === undefined) data.password = inputs[i].value;
+      else if ((type === 'email' || /email|user/.test(hint)) && data.email === undefined) data.email = inputs[i].value;
+    }
+  }
+  return data;
+}
+function beraWireLogin(form) {
+  if (!beraLoginCall || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var data = beraAuthValues(form);
+    beraLoginCall(data).then(function (j) {
+      var user = (j && j.user) || j || {};
+      try { localStorage.setItem('beraUser', JSON.stringify(user)); } catch (e) {}
+      var who = user.email || data.email || user.name || '';
+      var els = document.querySelectorAll('[data-bera-auth-status], #auth-status');
+      for (var i = 0; i < els.length; i++) els[i].textContent = 'Signed in as ' + who;
+      beraSay(form, 'Signed in as ' + who, true);
+    }).catch(function (err) { beraSay(form, String((err && err.message) || err || 'Login failed'), false); });
+  });
+}
+function beraWireRegister(form, res) {
+  if (!beraRegisterCall || !form || form.getAttribute('data-bera-wired')) return;
+  form.setAttribute('data-bera-wired', '1');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    beraRegisterCall(beraFormValues(form, res)).then(function () { beraSay(form, 'Registered', true); try { form.reset(); } catch (e) {} if (res) beraRender(res); })
+      .catch(function (err) { beraSay(form, String((err && err.message) || err || 'Registration failed'), false); });
+  });
+}
+function beraSetHealth(ok) {
+  var els = document.querySelectorAll('[data-bera-health], #health, .health-badge, #health-status');
+  for (var i = 0; i < els.length; i++) els[i].textContent = ok ? 'Online' : 'Offline';
+}
+function beraInitHealth() {
+  if (!BERA_WIRING.health || !beraHealthCall) return;
+  beraHealthCall().then(function () { beraSetHealth(true); }).catch(function () { beraSetHealth(false); });
+}
+function beraInitLists() {
+  BERA_WIRING.resources.forEach(function (res) { if (res.hasList) beraRender(res); });
+}
+function beraInitForms() {
+  var registerForm = BERA_WIRING.auth.register ? beraFindRegisterForm() : null;
+  BERA_WIRING.resources.forEach(function (res) {
+    if (!res.hasCreate) return;
+    var form = beraFindCreateForm(res);
+    if (form && registerForm && form === registerForm) form = null;
+    if (!form) {
+      if (BERA_WIRING.auth.registerSeg === res.seg) return;
+      form = beraBuildForm(res);
+      beraSection(res.seg, res.title).appendChild(form);
+    }
+    beraWireCreate(res, form);
+  });
+}
+function beraInitAuth() {
+  var need = BERA_WIRING.auth;
+  if (!need.login && !need.register) return;
+  var usersRes = null;
+  BERA_WIRING.resources.forEach(function (r) { if (r.seg === need.registerSeg) usersRes = r; });
+  var registerForm = need.register ? beraFindRegisterForm() : null;
+  var loginForm = need.login ? beraFindLoginForm(registerForm) : null;
+  if ((need.register && !registerForm) || (need.login && !loginForm)) {
+    var sec = document.querySelector('section[data-bera-auto="auth"]');
+    if (!sec) { sec = document.createElement('section'); sec.setAttribute('data-bera-auto', 'auth'); sec.innerHTML = '<h2>Account</h2>'; document.body.appendChild(sec); }
+    if (need.register && !registerForm) {
+      registerForm = beraBuildForm(usersRes || { seg: 'register', title: 'Register', fields: [{ name: 'name', type: 'text', numeric: false }, { name: 'email', type: 'email', numeric: false }, { name: 'password', type: 'password', numeric: false }] });
+      registerForm.setAttribute('data-bera-form', 'register');
+      sec.appendChild(registerForm);
+    }
+    if (need.login && !loginForm) {
+      loginForm = document.createElement('form');
+      loginForm.setAttribute('data-bera-form', 'login');
+      loginForm.innerHTML = '<label>email <input name="email" type="email"></label> <label>password <input name="password" type="password"></label> <button type="submit">Login</button>';
+      sec.appendChild(loginForm);
+    }
+  }
+  if (registerForm && need.register) beraWireRegister(registerForm, usersRes);
+  if (loginForm && need.login) beraWireLogin(loginForm);
+}
+function beraInit() {
+  try { beraInitHealth(); } catch (e) {}
+  try { beraInitLists(); } catch (e) {}
+  try { beraInitForms(); } catch (e) {}
+  try { beraInitAuth(); } catch (e) {}
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', beraInit); else beraInit();
+
+})();
+</script>
+</body> </html>
